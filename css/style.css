@@ -27,7 +27,34 @@ body {
 }
 
 .pony-stats {
-    height: 70px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pony-stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pony-food {
+    flex: 1;
+    height: 40px;
+    accent-color: lightblue;
+}
+
+.pony-happiness {
+    flex: 1;
+    height: 40px;
+    accent-color: orange;
+}
+
+.pony-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
 .pony {
@@ -64,7 +91,6 @@ body {
 
 .task-list,
 .daily-task,
-.pony-stats,
 .shop,
 .inventory,
 .player-stats {
