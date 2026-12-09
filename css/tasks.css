@@ -1,0 +1,98 @@
+.task-list {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#task-form:not([hidden]) {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+#task-input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px;
+}
+
+#task-items {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px;
+    border-bottom: 1px solid gray;
+}
+
+.task-title {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.task.completed .task-title {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+.drag-handle {
+    cursor: grab;
+    user-select: none;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+.delete-task {
+    cursor: pointer;
+    color: red;
+}
+
+#task-items {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.task {
+    flex-shrink: 0;
+}
+
+.drag-handle {
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+.task.drag-placeholder {
+    visibility: hidden;
+}
+
+.task.task-floating {
+    position: absolute;
+    z-index: 10;
+    pointer-events: none;
+    background-color: white;
+    border: 1px solid gray;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}

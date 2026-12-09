@@ -3,22 +3,25 @@
 <head>
     <title>Pony Planner</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tasks.css">
 </head>
 
 <body>
     <div class="container">
+
         <div class="task-list">
-                <div class="task-header">
-        <h2>My Task List</h2>
-        <button id="new-task">New task</button>
-    </div>
 
-    <form id="task-form" hidden>
-        <input id="task-input" type="text"
-               placeholder="Enter task name..." required>
+            <div class="task-header">
+                <h2>My Task List</h2>
+                <button id="new-task">New task</button>
+            </div>
 
-        <button type="submit">Add</button>
-    </form>
+            <form id="task-form" hidden>
+                <input id="task-input" type="text"
+                    placeholder="Enter task name..." required>
+
+                <button type="submit">Add</button>
+            </form>
 
             <div id="task-items"></div>
 
@@ -48,6 +51,8 @@
         </div>
 
     </div>
+
+    <script type="module" src="js/main.js"></script>
 </body>
 
 </html>
