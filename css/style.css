@@ -58,10 +58,12 @@ body {
 }
 
 .pony {
-    flex: 1;
     display: flex;
-    align-items: center;
-    justify-content: center;
+    width: auto;
+    height: auto;
+    max-width: 600px;
+    max-height: 600px;
+    object-fit: contain;
 }
 
 .player-stats {
@@ -103,3 +105,13 @@ body {
 .task-list {
     overflow-y: auto;
 }
+
+.icon {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: invert(81%) sepia(29%) saturate(7078%) hue-rotate(347deg) brightness(97%) contrast(88%);
+}
+
+
