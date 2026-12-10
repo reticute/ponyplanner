@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'assets/pony/pony 1.png',
         'assets/pony/pony 2.png',
         'assets/pony/pony 3.png',
+        'assets/concepts/concept-pony.png',
     ];
 
     const ponyImg = document.getElementById('ponyImg');
