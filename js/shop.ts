@@ -141,8 +141,8 @@ function close(): void {
 }
 
 function init(): void {
-    $('.menu .shop').addEventListener('click', () => open('shop'));
-    $('.menu .inventory').addEventListener('click', () => open('inventory'));
+    $('.menu .shop-btn').addEventListener('click', () => open('shop'));
+    $('.menu .inventory-btn').addEventListener('click', () => open('inventory'));
     $('.shop-back').addEventListener('click', close);
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && mode && !document.querySelector('.gift-overlay')) close();
