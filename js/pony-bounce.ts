@@ -1,6 +1,6 @@
 import { playSound } from './sound';
 
-const squeakSound = '/assets/sound/squeak.mp3';
+const squeakSound = 'assets/sound/squeak.mp3';
 const pony = document.querySelector<HTMLImageElement>('#ponyImg');
 
 pony?.addEventListener('click', () => {

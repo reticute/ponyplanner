@@ -18,11 +18,11 @@ export type CategoryId = (typeof categories)[number]['id'];
 
 // звук при використанні для всієї категорії (категорія без запису - без звуку)
 export const categoryUseSounds: Partial<Record<CategoryId, string>> = {
-    food: '/assets/sound/chew.mp3',
+    food: 'assets/sound/chew.mp3',
 };
 
 // звук при купівлі будь-якого предмета
-export const buySound = '/assets/sound/checkout.mp3';
+export const buySound = 'assets/sound/checkout.mp3';
 
 export interface ItemEffect {
     food?: number;
@@ -41,15 +41,15 @@ export interface Item {
 }
 
 export const items: Item[] = [
-    { id: 'apple',   name: 'Apple',      category: 'food', price: 50,  image: '/assets/items/food/apple.png', icon: '🍎', effect: { food: 10 } },
-    { id: 'carrot',  name: 'Carrot',     category: 'food', price: 69,  image: '/assets/items/food/carrot.png', icon: '🥕', effect: { food: 15 } },
-    { id: 'cake',    name: 'Cake',       category: 'food', price: 167, image: '/assets/items/food/cake.png', icon: '🍰', effect: { food: 40 } },
-    { id: 'hay',     name: 'Hay bundle', category: 'food', price: 200, image: '/assets/items/food/hay bundle.png', icon: '🌾', effect: { food: 60 } },
-    { id: 'zapapple',     name: 'Zap Apple', category: 'food', price: 500, image: '/assets/items/food/zapapple.png', icon: '⚡', effect: { food: 100 } },
+    { id: 'apple',   name: 'Apple',      category: 'food', price: 50,  image: 'assets/items/food/apple.png', icon: '🍎', effect: { food: 10 } },
+    { id: 'carrot',  name: 'Carrot',     category: 'food', price: 69,  image: 'assets/items/food/carrot.png', icon: '🥕', effect: { food: 15 } },
+    { id: 'cake',    name: 'Cake',       category: 'food', price: 167, image: 'assets/items/food/cake.png', icon: '🍰', effect: { food: 40 } },
+    { id: 'hay',     name: 'Hay bundle', category: 'food', price: 200, image: 'assets/items/food/hay bundle.png', icon: '🌾', effect: { food: 60 } },
+    { id: 'zapapple',     name: 'Zap Apple', category: 'food', price: 500, image: 'assets/items/food/zapapple.png', icon: '⚡', effect: { food: 100 } },
     //// --------------------- ^ їжа v предмети
-    { id: 'ball',    name: 'Ball',       category: 'fun',  price: 80,  image: '/assets/items/fun/ball.png', icon: '⚽', effect: { happiness: 15 } },
-    { id: 'kite',    name: 'Kite',       category: 'fun',  price: 150, image: '/assets/items/fun/kite.png', icon: '🪁', effect: { happiness: 30 } },
-    { id: 'party',   name: 'Party horn', category: 'fun',  price: 220, image: '/assets/items/fun/partyhorn.png', icon: '🎉', effect: { happiness: 45 }, useSound: '/assets/sound/horn.mp3' },
+    { id: 'ball',    name: 'Ball',       category: 'fun',  price: 80,  image: 'assets/items/fun/ball.png', icon: '⚽', effect: { happiness: 15 } },
+    { id: 'kite',    name: 'Kite',       category: 'fun',  price: 150, image: 'assets/items/fun/kite.png', icon: '🪁', effect: { happiness: 30 } },
+    { id: 'party',   name: 'Party horn', category: 'fun',  price: 220, image: 'assets/items/fun/partyhorn.png', icon: '🎉', effect: { happiness: 45 }, useSound: 'assets/sound/horn.mp3' },
 ];
 
 export function getItem(id: string): Item | undefined {

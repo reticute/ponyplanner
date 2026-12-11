@@ -8,7 +8,7 @@ const PONIES = [
 ];
 
 const STORAGE_KEY = 'user_given_pony';
-const wow_sound = '/assets/sound/wow.mp3';
+const wow_sound = 'assets/sound/wow.mp3';
 const gift_box = 'assets/giftbox2.png';
 const confetti_colors = ['#ff5e7e', '#ffd23f', '#3bceac', '#4d9de0', '#b388eb', '#ff9f1c'];
 

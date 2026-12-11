@@ -16,8 +16,7 @@ type TaskState = {
 };
 
 export const taskStorageKey = 'ponyplanner-tasks';
-// нагорода за daily task: випадкове ціле число від minDailyCoins до maxDailyCoins включно.
-// Випадає один раз, коли з'являється таска на день, і зберігається разом з нею.
+// нагорода за daily task: випадкове ціле число від minDailyCoins до maxDailyCoins включно
 export const minDailyCoins = 100;
 export const maxDailyCoins = 250;
 
