@@ -105,11 +105,43 @@
 }
 
 .shop-item-image {
+    display: grid;
+    place-items: center;
+    font-size: 42px;
     width: 100%;
     aspect-ratio: 1;
     border: 2px solid black;
     object-fit: contain;
     background-color: white;
+}
+
+.inventory-item {
+    position: relative;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.inventory-tooltip {
+    position: absolute;
+    inset: auto 4px 38%;
+    z-index: 2;
+    visibility: hidden;
+    padding: 6px;
+    border-radius: 5px;
+    background: #222;
+    color: white;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.inventory-item:hover .inventory-tooltip,
+.inventory-item:focus-visible .inventory-tooltip {
+    visibility: visible;
+}
+
+.shop-status:empty,
+#task-status:empty {
+    margin: 0;
 }
 
 .shop-item-name {

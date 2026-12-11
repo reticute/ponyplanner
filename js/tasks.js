@@ -1,4 +1,4 @@
-import { loadTaskState, saveTaskState, taskStorageKey } from "./task-rewards";
+import { coinBalance, loadTaskState, saveTaskState, taskStorageKey } from "./task-rewards";
 
 const newTaskButton = document.getElementById("new-task");
 const taskForm = document.getElementById("task-form");
@@ -107,12 +107,18 @@ function deleteTask(id) {
 }
 
 function completeTask(id, completed) {
+    const status = document.getElementById("task-status");
+    status.textContent = "";
     const state = loadTaskState();
     const task = state.personal.find(task => task.id === id && !task.deleted);
 
     if (task) {
-        task.completed = completed;
-        saveTaskState(state);
+        if (!completed && task.completed && task.coins > coinBalance(state)) {
+            status.textContent = "You need enough coins to return this task's reward.";
+        } else {
+            task.completed = completed;
+            saveTaskState(state);
+        }
     }
 
     tasks = loadTasks();

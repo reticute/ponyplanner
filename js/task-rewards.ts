@@ -1,12 +1,16 @@
 type Task = { title: string; coins: number; completed: boolean };
 type PersonalTask = Task & { id: string; deleted?: boolean };
 type DailyTask = Task & { day: string; uncredited?: boolean };
+export type PonyStats = { food: number; happiness: number; updatedAt: number };
 type TaskState = {
     personal: PersonalTask[];
     daily: Record<string, DailyTask>;
     latestDay?: string;
     previousCoins: number;
     previousCompletions: number;
+    spentCoins?: number;
+    inventory?: Record<string, number>;
+    ponyStats?: PonyStats;
 };
 
 export const taskStorageKey = 'ponyplanner-tasks';
@@ -66,13 +70,25 @@ export function saveTaskState(state: TaskState): void {
     renderStats(state);
 }
 
-function renderStats(state: TaskState): void {
-    const completed = [
+function completedTasks(state: TaskState): Task[] {
+    return [
         ...state.personal.filter(task => task.completed),
         ...Object.values(state.daily).filter(task => task.completed && !task.uncredited),
     ];
-    coinCount.textContent = String(completed.reduce((coins, task) => coins + task.coins, state.previousCoins));
-    tasksDone.textContent = String(state.previousCompletions + completed.length);
+}
+
+export function coinBalance(state: TaskState): number {
+    const earned = completedTasks(state).reduce((coins, task) => coins + task.coins, state.previousCoins);
+    return earned - (state.spentCoins ?? 0);
+}
+
+export function inventoryFor(state: TaskState): Record<string, number> {
+    return state.inventory ?? readJSON<Record<string, number>>('inventory', {});
+}
+
+function renderStats(state: TaskState): void {
+    coinCount.textContent = String(coinBalance(state));
+    tasksDone.textContent = String(state.previousCompletions + completedTasks(state).length);
 }
 
 window.addEventListener('storage', event => {

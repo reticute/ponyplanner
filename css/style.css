@@ -53,6 +53,10 @@ body {
     gap: 10px;
 }
 
+.pony-stat progress {
+    min-width: 0;
+}
+
 .pony-food {
     flex: 1;
     height: 40px;

@@ -30,6 +30,7 @@
                 <button type="submit">Add</button>
             </form>
 
+            <p id="task-status" role="status"></p>
             <div id="task-items"></div>
 
         </div>
@@ -39,6 +40,7 @@
             <div class="shop-tabs" role="tablist"></div>
             <div class="shop-body">
                 <div class="shop-items"></div>
+                <p class="shop-status" role="status"></p>
             </div>
         </div>
 
@@ -60,12 +62,12 @@
 
                 <div class="pony-stat">
                     <img class="pony-icon" src="assets/icons/hunger.png" alt="Food Icon">
-                    <progress class="pony-food" value="50" max="100"></progress>
+                    <progress class="pony-food" value="50" max="100" aria-label="Food"></progress>
                 </div>
 
                 <div class="pony-stat">
                     <img class="pony-icon" src="assets/icons/happiness.png" alt="Happiness Icon">
-                    <progress class="pony-happiness" value="75" max="100"></progress>
+                    <progress class="pony-happiness" value="75" max="100" aria-label="Happiness"></progress>
                 </div>
 
             </div>
