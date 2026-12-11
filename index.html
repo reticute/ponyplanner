@@ -16,18 +16,22 @@
 
             <div class="task-header">
                 <h2>My Task List</h2>
-                <button id="new-task">New task</button>
+                <div class="task-actions">
+                    <button id="new-task" type="button">New task</button>
+                    <button id="edit-tasks" type="button" aria-pressed="false" aria-controls="task-items">Edit tasks</button>
+                </div>
             </div>
 
             <form id="task-form" hidden>
-                <input id="task-input" type="text"
+                <input id="task-input" type="text" aria-label="Task description"
                     placeholder="Enter task name..." required>
 
                 <label class="task-reward-input">
                     Coins
                     <input id="task-reward" type="number" min="0" max="9999" step="1" value="0" required>
                 </label>
-                <button type="submit">Add</button>
+                <button id="save-task" type="submit">Add</button>
+                <button id="cancel-task-edit" type="button" hidden>Cancel</button>
             </form>
 
             <p id="task-status" role="status"></p>

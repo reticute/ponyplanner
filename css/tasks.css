@@ -10,6 +10,12 @@
     align-items: center;
 }
 
+.task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
 #task-form:not([hidden]) {
     display: flex;
     flex-wrap: wrap;

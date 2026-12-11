@@ -206,10 +206,24 @@
     gap: 6px;
 }
 
+#coin-count {
+    font-variant-numeric: tabular-nums;
+    transition: color 180ms ease-out;
+}
+
+#coin-count[data-counter-direction="increase"] {
+    color: #16703c;
+}
+
+#coin-count[data-counter-direction="decrease"] {
+    color: #b3262d;
+}
+
 @keyframes shop-fade-in {
     from { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .shop-panel { animation: none; }
+    #coin-count { transition: none; }
 }

@@ -1,6 +1,10 @@
-import { coinBalance, loadTaskState, saveTaskState, taskStorageKey } from "./task-rewards";
+import { loadTaskState, saveTaskState, taskStorageKey } from "./task-rewards";
 
 const newTaskButton = document.getElementById("new-task");
+const editTasksButton = document.getElementById("edit-tasks");
+const saveTaskButton = document.getElementById("save-task");
+const cancelEditButton = document.getElementById("cancel-task-edit");
+const taskStatus = document.getElementById("task-status");
 const taskForm = document.getElementById("task-form");
 const taskInput = document.getElementById("task-input");
 const rewardInput = document.getElementById("task-reward");
@@ -8,119 +12,143 @@ const taskItems = document.getElementById("task-items");
 const coinIcon = new URL("../assets/icons/coin.png", import.meta.url).href;
 
 let tasks = loadTasks();
+let editingList = false;
+let editingTaskId = null;
 
 function loadTasks() {
     return loadTaskState().personal.filter(task => !task.deleted);
 }
 
-
-newTaskButton.addEventListener("click", () => {
-    taskForm.hidden = !taskForm.hidden;
-    if (!taskForm.hidden) {
-        taskInput.focus();
-    }
-});
-
-taskForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const title = taskInput.value.trim();
-
-    if (title === "" || !rewardInput.validity.valid) {
-        return;
-    }
-
-    const task = {
-        id: crypto.randomUUID(),
-        title,
-        coins: rewardInput.valueAsNumber,
-        completed: false
-    };
-
-    const state = loadTaskState();
-    state.personal.push(task);
-    saveTaskState(state);
-    tasks = loadTasks();
-
+function closeTaskForm() {
+    editingTaskId = null;
     taskForm.reset();
     taskForm.hidden = true;
+    taskStatus.textContent = "";
+}
 
+function openTaskForm(task) {
+    editingTaskId = task?.id ?? null;
+    taskInput.value = task?.title ?? "";
+    rewardInput.value = String(task?.coins ?? 0);
+    saveTaskButton.textContent = task ? "Save changes" : "Add";
+    cancelEditButton.hidden = !task;
+    taskStatus.textContent = "";
+    taskForm.hidden = false;
+    taskInput.focus();
+}
+
+newTaskButton.addEventListener("click", () => {
+    if (taskForm.hidden || editingTaskId !== null) openTaskForm();
+    else closeTaskForm();
+});
+
+editTasksButton.addEventListener("click", () => {
+    editingList = !editingList;
+    editTasksButton.setAttribute("aria-pressed", String(editingList));
+    editTasksButton.textContent = editingList ? "Finish editing" : "Edit tasks";
+    closeTaskForm();
     renderTasks();
 });
 
+cancelEditButton.addEventListener("click", () => {
+    closeTaskForm();
+    editTasksButton.focus();
+});
+
+taskForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const title = taskInput.value.trim();
+    if (title === "") {
+        taskStatus.textContent = "Enter a task description.";
+        return;
+    }
+    if (!rewardInput.validity.valid) return;
+
+    const state = loadTaskState();
+    const coins = rewardInput.valueAsNumber;
+    const wasEditing = editingTaskId !== null;
+    if (wasEditing) {
+        const task = state.personal.find(task => task.id === editingTaskId && !task.deleted);
+        if (!task) {
+            closeTaskForm();
+            taskStatus.textContent = "This task was deleted.";
+            return;
+        }
+        if (task.completed) task.earnedCoins ??= task.coins;
+        task.title = title;
+        task.coins = coins;
+    } else {
+        state.personal.push({ id: crypto.randomUUID(), title, coins, completed: false });
+    }
+
+    saveTaskState(state);
+    tasks = loadTasks();
+    closeTaskForm();
+    renderTasks();
+    (wasEditing ? editTasksButton : newTaskButton).focus();
+});
 
 function renderTasks() {
     taskItems.innerHTML = "";
 
     for (const task of tasks) {
         const element = document.createElement("div");
-
         element.className = "task";
-
+        element.classList.toggle("completed", task.completed);
         element.innerHTML = `
-            <span class="drag-handle">⠿</span>
+            ${editingList ? '<span class="drag-handle" title="Drag to reorder">⠿</span>' : ''}
             <span class="task-title"></span>
-            <input type="checkbox" class="task-checkbox">
-            <button class="delete-task">✕</button>
+            ${editingList
+                ? '<button type="button" class="edit-task">Edit</button><button type="button" class="delete-task">Delete</button>'
+                : '<button type="button" class="complete-task">Complete</button>'}
             <span class="task-reward">
                 <img class="coin-icon" src="${coinIcon}" alt="Coins">
                 <span class="task-reward-amount"></span>
             </span>
         `;
 
-        element.querySelector(".task-title").textContent =
-            task.title;
-
-        const checkbox = element.querySelector(".task-checkbox");
+        element.querySelector(".task-title").textContent = task.title;
         element.querySelector(".task-reward-amount").textContent = String(task.coins);
-        checkbox.checked = task.completed;
 
-        if (checkbox.checked) {
-            element.classList.add("completed");
+        if (editingList) {
+            const edit = element.querySelector(".edit-task");
+            const remove = element.querySelector(".delete-task");
+            edit.setAttribute("aria-label", `Edit ${task.title}`);
+            remove.setAttribute("aria-label", `Delete ${task.title}`);
+            edit.addEventListener("click", () => openTaskForm(task));
+            remove.addEventListener("click", () => deleteTask(task.id));
+            setupDragAndDrop(element, task.id);
+        } else {
+            const complete = element.querySelector(".complete-task");
+            complete.disabled = task.completed;
+            complete.textContent = task.completed ? "Completed" : "Complete";
+            complete.setAttribute("aria-label", task.completed ? `Completed ${task.title}` : `Complete ${task.title}`);
+            complete.addEventListener("click", () => completeTask(task.id));
         }
-
-        checkbox.addEventListener("change", () => {
-            completeTask(task.id, checkbox.checked);
-        });
-
-        element.querySelector(".delete-task")
-            .addEventListener("click", () => {
-                deleteTask(task.id);
-            });
-
-        setupDragAndDrop(element, task.id);
-
         taskItems.appendChild(element);
     }
 }
 
 function deleteTask(id) {
     const state = loadTaskState();
-    const task = state.personal.find(task => task.id === id);
+    const task = state.personal.find(task => task.id === id && !task.deleted);
     if (!task) return;
     if (task.completed) task.deleted = true;
     else state.personal = state.personal.filter(task => task.id !== id);
     saveTaskState(state);
+    if (editingTaskId === id) closeTaskForm();
     tasks = loadTasks();
-
     renderTasks();
+    editTasksButton.focus();
 }
 
-function completeTask(id, completed) {
-    const status = document.getElementById("task-status");
-    status.textContent = "";
+function completeTask(id) {
     const state = loadTaskState();
     const task = state.personal.find(task => task.id === id && !task.deleted);
-
-    if (task) {
-        if (!completed && task.completed && task.coins > coinBalance(state)) {
-            status.textContent = "You need enough coins to return this task's reward.";
-        } else {
-            task.completed = completed;
-            saveTaskState(state);
-        }
-    }
-
+    if (!task || task.completed) return;
+    task.completed = true;
+    task.earnedCoins = task.coins;
+    saveTaskState(state);
     tasks = loadTasks();
     renderTasks();
 }
@@ -260,7 +288,9 @@ function setupDragAndDrop(element, id) {
 window.addEventListener("storage", event => {
     if (event.key === taskStorageKey || event.key === null) {
         if (taskItems.querySelector(".task-floating")) return;
-        tasks = loadTasks();
+        const updatedTasks = loadTasks();
+        if (JSON.stringify(updatedTasks) === JSON.stringify(tasks)) return;
+        tasks = updatedTasks;
         renderTasks();
     }
 });

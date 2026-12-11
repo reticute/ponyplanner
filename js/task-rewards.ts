@@ -1,4 +1,6 @@
-type Task = { title: string; coins: number; completed: boolean };
+import { createAnimatedCounter } from './animations';
+
+type Task = { title: string; coins: number; completed: boolean; earnedCoins?: number };
 type PersonalTask = Task & { id: string; deleted?: boolean };
 type DailyTask = Task & { day: string; uncredited?: boolean };
 export type PonyStats = { food: number; happiness: number; updatedAt: number };
@@ -16,7 +18,7 @@ type TaskState = {
 export const taskStorageKey = 'ponyplanner-tasks';
 export const dailyCoins = 10;
 const legacyPrefix = 'task-reward:';
-const coinCount = document.getElementById('coin-count')!;
+const updateCoinCount = createAnimatedCounter(document.getElementById('coin-count')!);
 const tasksDone = document.getElementById('tasks-done-count')!;
 
 function readJSON<T>(key: string, fallback: T): T {
@@ -78,7 +80,10 @@ function completedTasks(state: TaskState): Task[] {
 }
 
 export function coinBalance(state: TaskState): number {
-    const earned = completedTasks(state).reduce((coins, task) => coins + task.coins, state.previousCoins);
+    const earned = completedTasks(state).reduce(
+        (coins, task) => coins + (task.earnedCoins ?? task.coins),
+        state.previousCoins,
+    );
     return earned - (state.spentCoins ?? 0);
 }
 
@@ -87,7 +92,7 @@ export function inventoryFor(state: TaskState): Record<string, number> {
 }
 
 function renderStats(state: TaskState): void {
-    coinCount.textContent = String(coinBalance(state));
+    updateCoinCount(coinBalance(state));
     tasksDone.textContent = String(state.previousCompletions + completedTasks(state).length);
 }
 
