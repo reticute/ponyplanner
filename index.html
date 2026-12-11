@@ -16,16 +16,25 @@
 
             <div class="task-header">
                 <h2>My Task List</h2>
-                <button id="new-task">New task</button>
+                <div class="task-actions">
+                    <button id="new-task" type="button">New task</button>
+                    <button id="edit-tasks" type="button" aria-pressed="false" aria-controls="task-items">Edit tasks</button>
+                </div>
             </div>
 
             <form id="task-form" hidden>
-                <input id="task-input" type="text"
+                <input id="task-input" type="text" aria-label="Task description"
                     placeholder="Enter task name..." required>
 
-                <button type="submit">Add</button>
+                <label class="task-reward-input">
+                    Coins
+                    <input id="task-reward" type="number" min="0" max="9999" step="1" value="0" required>
+                </label>
+                <button id="save-task" type="submit">Add</button>
+                <button id="cancel-task-edit" type="button" hidden>Cancel</button>
             </form>
 
+            <p id="task-status" role="status"></p>
             <div id="task-items"></div>
 
         </div>
@@ -35,43 +44,59 @@
             <div class="shop-tabs" role="tablist"></div>
             <div class="shop-body">
                 <div class="shop-items"></div>
+                <p class="shop-status" role="status"></p>
             </div>
         </div>
 
         <div class="right-panel">
             <div class="daily-task">
                 <h2><!--- <img class="icon" src="assets/icons/heart-solid-full.svg"> --->Daily Task</h2>
+                <label id="daily-assignment" hidden>
+                    <input type="checkbox" id="daily-complete">
+                    <span id="daily-title"></span>
+                    <span class="task-reward">
+                        <img class="coin-icon" src="assets/icons/coin.png" alt="Coins">
+                        <span id="daily-reward"></span>
+                    </span>
+                </label>
+                <div id="daily-countdown" role="timer" hidden></div>
             </div>
 
             <div class="pony-stats">
 
                 <div class="pony-stat">
                     <img class="pony-icon" src="assets/icons/hunger.png" alt="Food Icon">
-                    <progress class="pony-food" value="50" max="100"></progress>
+                    <progress class="pony-food" value="50" max="100" aria-label="Food"></progress>
                 </div>
 
                 <div class="pony-stat">
                     <img class="pony-icon" src="assets/icons/happiness.png" alt="Happiness Icon">
-                    <progress class="pony-happiness" value="75" max="100"></progress>
+                    <progress class="pony-happiness" value="75" max="100" aria-label="Happiness"></progress>
                 </div>
 
             </div>
 
             <div class="pony">
-                <img id="ponyImg" src="" alt="Pony Image">
-                <img class="shop-pony" src="assets/pony/shop pony.png" alt="Shop pony">
+                <img id="ponyImg" class="pony-image" src="" alt="Pony Image">
+                <img class="shop-pony" src="assets/pony/shoppony.png" alt="Shop pony">
             </div>
 
             <div class="menu">
-                <button type="button" class="shop"><!--- <img class="icon" src="assets/icons/cart-shopping-solid-full.svg"> --->Shop</button>
-                <button type="button" class="inventory"><!--- <img class="icon" src="assets/icons/box-open-solid-full.svg"> --->Inventory</button>
-                
-                <!--- бажано пофіксити розташування іконок які я поки скрила --->
+
+                <button type="button" class="shop-btn">
+                    <img class="icon" src="assets/icons/cart-shopping-solid-full.svg" alt="">
+                    Shop
+                </button>
+
+                <button type="button" class="inventory-btn">
+                    <img class="icon" src="assets/icons/box-open-solid-full.svg" alt="">
+                    Inventory
+                </button>
+
             </div>
 
             <button type="button" class="shop-back">Back</button>
 
-            <!-- плейсхолдер: лічильники поки не рахуються -->
             <div class="player-stats">
                 <span><span id="tasks-done-count">0</span> tasks done</span>
                 <span class="coin-count">
