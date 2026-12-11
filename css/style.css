@@ -7,6 +7,7 @@ body {
     padding: 20px;
     background-color: #676767;
     font-family: Arial, sans-serif;
+    height: 100dvh;
 }
 
 .container {
@@ -17,9 +18,11 @@ body {
 }
 
 .right-panel {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
     gap: 15px;
+    min-height: 0;
+    min-width: 0;
 }
 
 .daily-task {
@@ -48,6 +51,7 @@ body {
     flex: 1;
     height: 40px;
     accent-color: orange;
+    width: auto;
 }
 
 .pony-icon {
@@ -58,16 +62,17 @@ body {
 }
 
 .pony {
+    flex: 1;
     display: flex;
-    width: auto;
-    height: auto;
-    max-width: 600px;
-    max-height: 600px;
-    object-fit: contain;
+    justify-content: center;
+    align-items: flex-end;
+    min-height: 0;
 }
 
-.player-stats {
-    height: 50px;
+.pony-image {
+    max-width: 75%;
+    max-height: 75%;
+    object-fit: contain;
 }
 
 .menu {
@@ -76,9 +81,15 @@ body {
     height: 50px;
 }
 
-.shop,
-.inventory {
+.shop-btn,
+.inventory-btn {
     flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
     border: 2px solid black;
     border-radius: 5px;
     background-color: white;
@@ -86,15 +97,19 @@ body {
     cursor: pointer;
 }
 
-.shop:hover,
-.inventory:hover {
+.menu .icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.shop-btn:hover,
+.inventory-btn:hover {
     background-color: #dddddd;
 }
 
 .task-list,
 .daily-task,
-.shop,
-.inventory,
 .player-stats {
     border: 2px solid black;
     background-color: white;
