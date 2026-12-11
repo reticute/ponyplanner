@@ -97,6 +97,7 @@ dist
 
 # vuepress v2.x temp directory
 .temp
+.claude
 
 # Sveltekit cache directory
 .svelte-kit/
@@ -155,7 +156,3 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
-
-# додане мною
-package-lock.json
-package.json
