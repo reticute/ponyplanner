@@ -1,11 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&display=swap');
+
 * {
     box-sizing: border-box;
+}
+
+button {
+    border-radius: var(--button-radius);
+}
+
+:root {
+    --stripe: 36px;
+    --stripe-1: #f8dfb9;
+    --stripe-2: #f5cfa4;
+    --stripe-3: #f3c09a;
+    --stripe-4: #f6d3ab;
+    --button-radius: 3px;
+
+    /* фон великих панелей */
+    --panel-gradient: linear-gradient(25deg, #dbd4ff, #d4efff);
 }
 
 body {
     margin: 0;
     padding: 20px;
-    background-color: #676767;
+    background-color: var(--stripe-1);
+    background-image: repeating-linear-gradient(
+        135deg,
+        var(--stripe-1) 0 var(--stripe),
+        var(--stripe-2) var(--stripe) calc(var(--stripe) * 2),
+        var(--stripe-3) calc(var(--stripe) * 2) calc(var(--stripe) * 3),
+        var(--stripe-4) calc(var(--stripe) * 3) calc(var(--stripe) * 4)
+    );
+    background-attachment: fixed;
     font-family: Arial, sans-serif;
     height: 100dvh;
 }
@@ -31,6 +57,10 @@ body {
 
 .daily-task h2 {
     margin: 0 0 8px;
+    font-family: 'Sniglet', sans-serif;
+    color:#000000;
+    -webkit-text-fill-color: #ffffff;
+    -webkit-text-stroke: 1px;
 }
 
 .daily-task:has(#daily-assignment:not([hidden])) {
@@ -89,6 +119,25 @@ body {
     max-width: 75%;
     max-height: 75%;
     object-fit: contain;
+    cursor: pointer;
+    transform-origin: 50% 100%; /* стискається від "землі" */
+}
+
+/* підстрибування при кліку (js/pony-bounce.ts) */
+.pony-image.bouncing {
+    animation: pony-bounce 0.45s ease-out;
+}
+
+@keyframes pony-bounce {
+    0%   { transform: translateY(0) scale(1, 1); }
+    15%  { transform: translateY(0) scale(1.04, 0.95); }
+    45%  { transform: translateY(-18px) scale(0.98, 1.03); }
+    75%  { transform: translateY(0) scale(1.03, 0.97); }
+    100% { transform: translateY(0) scale(1, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pony-image.bouncing { animation-duration: 0.01s; }
 }
 
 .menu {
@@ -131,10 +180,24 @@ body {
     background-color: white;
     padding: 15px;
     border-radius: 5px;
+    
+}
+
+.task-list,
+.player-stats {
+    background: var(--panel-gradient);
+    font-family: 'Sniglet', sans-serif;
 }
 
 .task-list {
     overflow-y: auto;
+}
+
+.task-list h2 {
+    overflow-y: auto;
+    color:#000000;
+    -webkit-text-fill-color: #ffffff;
+    -webkit-text-stroke: 1px;
 }
 
 .icon {
@@ -145,4 +208,8 @@ body {
     filter: invert(81%) sepia(29%) saturate(7078%) hue-rotate(347deg) brightness(97%) contrast(88%);
 }
 
-
+.sniglet-regular {
+  font-family: "Sniglet", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}

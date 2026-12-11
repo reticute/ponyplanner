@@ -123,8 +123,9 @@ function renderTabs(): void {
     const tabs = $('.shop-tabs');
     tabs.replaceChildren();
 
-    for (const category of categories) {
+    for (const [index, category] of categories.entries()) {
         const tab = document.createElement('button');
+        tab.style.setProperty('--tab-index', String(index));
         tab.type = 'button';
         tab.role = 'tab';
         tab.className = 'shop-tab';

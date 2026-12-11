@@ -30,6 +30,7 @@
 /* панелі */
 
 .shop-panel {
+    container-type: size;
     flex-direction: column;
     min-height: 0;
     animation: shop-fade-in 0.15s ease-out;
@@ -60,8 +61,10 @@
     position: relative;
     z-index: 1;
     height: 46px;
-    border-bottom-color: white;
-    background-color: white;
+    border-bottom-color: transparent;
+    background: var(--panel-gradient) no-repeat border-box;
+    background-size: 100cqw 100cqh;
+    background-position: calc(-10px - var(--tab-index, 0) * 184px) -2px;
 }
 
 .shop-tab:not(.active):hover {
@@ -75,7 +78,9 @@
     padding: 20px;
     border: 2px solid black;
     border-radius: 0 5px 5px 5px;
-    background-color: white;
+    background: var(--panel-gradient) no-repeat border-box;
+    background-size: 100cqw 100cqh;
+    background-position: 0 -46px;
 }
 
 .shop-items {

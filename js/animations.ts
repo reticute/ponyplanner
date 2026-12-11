@@ -27,7 +27,6 @@ export function createAnimatedCounter(element: HTMLElement, duration = 500): (va
         }
 
         const change = value - previousTarget;
-        // If a new change reverses the direction, finish the old change when needed.
         const from = Math.sign(value - displayed) === Math.sign(change) ? displayed : previousTarget;
         show(from);
         element.dataset.counterDirection = change > 0 ? 'increase' : 'decrease';
