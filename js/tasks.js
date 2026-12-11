@@ -1,4 +1,4 @@
-import { loadTaskState, saveTaskState, taskStorageKey } from "./task-rewards";
+import { loadTaskState, maxTaskCoins, saveTaskState, taskStorageKey } from "./task-rewards";
 
 const newTaskButton = document.getElementById("new-task");
 const editTasksButton = document.getElementById("edit-tasks");
@@ -10,6 +10,13 @@ const taskInput = document.getElementById("task-input");
 const rewardInput = document.getElementById("task-reward");
 const taskItems = document.getElementById("task-items");
 const coinIcon = new URL("../assets/icons/coin.png", import.meta.url).href;
+
+rewardInput.max = String(maxTaskCoins);
+
+// старі таски могли бути створені з більшою нагородою: рахуємо не більше за ліміт
+function limitCoins(coins) {
+    return Math.min(coins, maxTaskCoins);
+}
 
 let tasks = loadTasks();
 let editingList = false;
@@ -29,7 +36,7 @@ function closeTaskForm() {
 function openTaskForm(task) {
     editingTaskId = task?.id ?? null;
     taskInput.value = task?.title ?? "";
-    rewardInput.value = String(task?.coins ?? 0);
+    rewardInput.value = String(limitCoins(task?.coins ?? 0));
     saveTaskButton.textContent = task ? "Save changes" : "Add";
     cancelEditButton.hidden = !task;
     taskStatus.textContent = "";
@@ -62,10 +69,14 @@ taskForm.addEventListener("submit", event => {
         taskStatus.textContent = "Enter a task description.";
         return;
     }
+    if (rewardInput.validity.rangeOverflow) {
+        taskStatus.textContent = `You can give yourself at most ${maxTaskCoins} coins per task.`;
+        return;
+    }
     if (!rewardInput.validity.valid) return;
 
     const state = loadTaskState();
-    const coins = rewardInput.valueAsNumber;
+    const coins = limitCoins(rewardInput.valueAsNumber);
     const wasEditing = editingTaskId !== null;
     if (wasEditing) {
         const task = state.personal.find(task => task.id === editingTaskId && !task.deleted);
@@ -108,7 +119,7 @@ function renderTasks() {
         `;
 
         element.querySelector(".task-title").textContent = task.title;
-        element.querySelector(".task-reward-amount").textContent = String(task.coins);
+        element.querySelector(".task-reward-amount").textContent = String(task.completed ? (task.earnedCoins ?? task.coins) : limitCoins(task.coins));
 
         if (editingList) {
             const edit = element.querySelector(".edit-task");
@@ -147,7 +158,7 @@ function completeTask(id) {
     const task = state.personal.find(task => task.id === id && !task.deleted);
     if (!task || task.completed) return;
     task.completed = true;
-    task.earnedCoins = task.coins;
+    task.earnedCoins = limitCoins(task.coins);
     saveTaskState(state);
     tasks = loadTasks();
     renderTasks();

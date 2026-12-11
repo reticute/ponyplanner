@@ -16,7 +16,16 @@ type TaskState = {
 };
 
 export const taskStorageKey = 'ponyplanner-tasks';
-export const dailyCoins = 10;
+// нагорода за daily task: випадкове ціле число від minDailyCoins до maxDailyCoins включно.
+// Випадає один раз, коли з'являється таска на день, і зберігається разом з нею.
+export const minDailyCoins = 100;
+export const maxDailyCoins = 250;
+
+export function randomDailyCoins(): number {
+    return minDailyCoins + Math.floor(Math.random() * (maxDailyCoins - minDailyCoins + 1));
+}
+// максимум монет, який користувач може сам призначити за одну таску
+export const maxTaskCoins = 100;
 const legacyPrefix = 'task-reward:';
 const updateCoinCount = createAnimatedCounter(document.getElementById('coin-count')!);
 const tasksDone = document.getElementById('tasks-done-count')!;
@@ -47,7 +56,7 @@ function migrateTasks(): TaskState {
         state.daily[daily.day] = {
             day: daily.day,
             title: daily.title,
-            coins: reward === null ? dailyCoins : Number(reward),
+            coins: reward === null ? randomDailyCoins() : Number(reward),
             completed: daily.completed || reward !== null,
             uncredited: daily.completed && reward === null,
         };

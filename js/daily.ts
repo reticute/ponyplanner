@@ -1,18 +1,33 @@
-import { dailyCoins, loadTaskState, saveTaskState, taskStorageKey } from './task-rewards';
+import { loadTaskState, minDailyCoins, randomDailyCoins, saveTaskState, taskStorageKey } from './task-rewards';
 
 const titles = [
-    'Пройти 5000 шагов.',
-    'Прочитати 5 сторінок книги.',
-    'Намалювати маленьку картинку вашого поні.',
+    'Walk 5000 steps.',
+    'Read 5 pages of a book.',
+    'Draw a small picture of your pony.',
+    'Write a short story about your pony.',
+    'Do 10 push-ups.',
+    'Meditate for 5 minutes.',
+    'Clean your desk or workspace.',
+    'Learn a new word in a foreign language and use it in a sentence.',
+    'Compliment someone today.',
+    'Organize your digital files or photos.',
+
 ];
 
 function loadAssignment(day: string) {
     const state = loadTaskState();
-    if (state.daily[day]) return state.daily[day];
+    const existing = state.daily[day];
+    if (existing) {
+        if (!existing.completed && existing.coins < minDailyCoins) {
+            existing.coins = randomDailyCoins();
+            saveTaskState(state);
+        }
+        return existing;
+    }
     const saved = state.latestDay ? state.daily[state.latestDay] : undefined;
     const choices = titles.filter(title => title !== saved?.title);
     const title = choices[Math.floor(Math.random() * choices.length)];
-    const assignment = { day, title, completed: false, coins: dailyCoins };
+    const assignment = { day, title, completed: false, coins: randomDailyCoins() };
     state.daily[day] = assignment;
     state.latestDay = day;
     saveTaskState(state);

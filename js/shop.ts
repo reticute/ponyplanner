@@ -1,6 +1,7 @@
 // картки будуються автоматично з js/items.ts, міняти ТІЛЬКИ той файл!%:%?!::!?!!!!!!!
 
-import { categories, items, getItem, type CategoryId, type Item } from './items';
+import { categories, items, getItem, buySound, useSoundFor, type CategoryId, type Item } from './items';
+import { playSound } from './sound';
 import { coinBalance, inventoryFor, loadTaskState, saveTaskState, taskStorageKey } from './task-rewards';
 import { currentPonyStats, renderPonyStats } from './pony-stats';
 
@@ -28,6 +29,7 @@ function buy(item: Item): void {
     state.inventory = inventory;
     state.spentCoins = (state.spentCoins ?? 0) + item.price;
     saveTaskState(state);
+    playSound(buySound);
     $('.shop-status').textContent = `${item.name} added to inventory.`;
 }
 
@@ -36,6 +38,7 @@ function useItem(item: Item): void {
     const inventory = inventoryFor(state);
     const count = inventory[item.id] ?? 0;
     if (count < 1) return;
+    playSound(useSoundFor(item));
     if (count === 1) delete inventory[item.id];
     else inventory[item.id] = count - 1;
     state.inventory = inventory;
