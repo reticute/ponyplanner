@@ -2,6 +2,8 @@
 
 A simple task planner with a pony you have to take care of.
 
+https://reticute.github.io/ponyplanner/
+
 # How to play
 
 Your pony is randomly given to you from a selection on the first visit of the page. 
