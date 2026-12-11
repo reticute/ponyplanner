@@ -1,0 +1,111 @@
+<html lang="en">
+
+<head>
+    <title>Pony Planner</title>
+    <link rel="shortcut icon" href="/ponyplanner/assets/icon-B0V42Nux.png" type="image/x-icon">
+  <script type="module" crossorigin src="/ponyplanner/assets/index-DIOmdzHa.js"></script>
+  <link rel="stylesheet" crossorigin href="/ponyplanner/assets/index-CsIhzXZL.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="task-list">
+
+            <div class="task-header">
+                <h2>My Task List</h2>
+                <div class="task-actions">
+                    <button id="new-task" type="button">New task</button>
+                    <button id="edit-tasks" type="button" aria-pressed="false" aria-controls="task-items">Edit tasks</button>
+                </div>
+            </div>
+
+            <form id="task-form" hidden>
+                <input id="task-input" type="text" aria-label="Task description"
+                    placeholder="Enter task name..." required>
+
+                <label class="task-reward-input">
+                    Coins
+                    <input id="task-reward" type="number" min="0" max="100" step="1" value="0" required>
+                </label>
+                <button id="save-task" type="submit">Add</button>
+                <button id="cancel-task-edit" type="button" hidden>Cancel</button>
+            </form>
+
+            <p id="task-status" role="status"></p>
+            <div id="task-items"></div>
+
+        </div>
+
+        <!-- магазин / інвентар: заповнюється з js/shop.js -->
+        <div class="shop-panel">
+            <div class="shop-tabs" role="tablist"></div>
+            <div class="shop-body">
+                <div class="shop-items"></div>
+                <p class="shop-status" role="status"></p>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="daily-task">
+                <h2><!--- <img class="icon" src="assets/icons/heart-solid-full.svg"> --->Daily Task</h2>
+                <label id="daily-assignment" hidden>
+                    <input type="checkbox" id="daily-complete">
+                    <span id="daily-title"></span>
+                    <span class="task-reward">
+                        <img class="coin-icon" src="/ponyplanner/assets/coin-CoKnXPqk.png" alt="Coins">
+                        <span id="daily-reward"></span>
+                    </span>
+                </label>
+                <div id="daily-countdown" role="timer" hidden></div>
+            </div>
+
+            <div class="pony-stats">
+
+                <div class="pony-stat">
+                    <img class="pony-icon" src="/ponyplanner/assets/hunger-BwcdXP0i.png" alt="Food Icon">
+                    <progress class="pony-food" value="50" max="100" aria-label="Food"></progress>
+                </div>
+
+                <div class="pony-stat">
+                    <img class="pony-icon" src="/ponyplanner/assets/happiness-BdrLz2SG.png" alt="Happiness Icon">
+                    <progress class="pony-happiness" value="75" max="100" aria-label="Happiness"></progress>
+                </div>
+
+            </div>
+
+            <div class="pony">
+                <img id="ponyImg" class="pony-image" src="" alt="Pony Image">
+                <img class="shop-pony" src="/ponyplanner/assets/shoppony-BWQ5ND5M.png" alt="Shop pony">
+            </div>
+
+            <div class="menu">
+
+                <button type="button" class="shop-btn">
+                    <img class="icon" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20640%20640'%3e%3c!--!Font%20Awesome%20Free%207.3.1%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20Copyright%202026%20Fonticons,%20Inc.--%3e%3cpath%20d='M24%2048C10.7%2048%200%2058.7%200%2072C0%2085.3%2010.7%2096%2024%2096L69.3%2096C73.2%2096%2076.5%2098.8%2077.2%20102.6L129.3%20388.9C135.5%20423.1%20165.3%20448%20200.1%20448L456%20448C469.3%20448%20480%20437.3%20480%20424C480%20410.7%20469.3%20400%20456%20400L200.1%20400C188.5%20400%20178.6%20391.7%20176.5%20380.3L171.4%20352L475%20352C505.8%20352%20532.2%20330.1%20537.9%20299.8L568.9%20133.9C572.6%20114.2%20557.5%2096%20537.4%2096L124.7%2096L124.3%2094C119.5%2067.4%2096.3%2048%2069.2%2048L24%2048zM208%20576C234.5%20576%20256%20554.5%20256%20528C256%20501.5%20234.5%20480%20208%20480C181.5%20480%20160%20501.5%20160%20528C160%20554.5%20181.5%20576%20208%20576zM432%20576C458.5%20576%20480%20554.5%20480%20528C480%20501.5%20458.5%20480%20432%20480C405.5%20480%20384%20501.5%20384%20528C384%20554.5%20405.5%20576%20432%20576z'/%3e%3c/svg%3e" alt="">
+                    Shop
+                </button>
+
+                <button type="button" class="inventory-btn">
+                    <img class="icon" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20640%20640'%3e%3c!--!Font%20Awesome%20Free%207.3.1%20by%20@fontawesome%20-%20https://fontawesome.com%20License%20-%20https://fontawesome.com/license/free%20Copyright%202026%20Fonticons,%20Inc.--%3e%3cpath%20d='M560.3%20301.2C570.7%20313%20588.6%20315.6%20602.1%20306.7C616.8%20296.9%20620.8%20277%20611%20262.3L563%20190.3C560.2%20186.1%20556.4%20182.6%20551.9%20180.1L351.4%2068.7C332.1%2058%20308.6%2058%20289.2%2068.7L88.8%20180C83.4%20183%2079.1%20187.4%2076.2%20192.8L27.7%20282.7C15.1%20306.1%2023.9%20335.2%2047.3%20347.8L80.3%20365.5L80.3%20418.8C80.3%20441.8%2092.7%20463.1%20112.7%20474.5L288.7%20574.2C308.3%20585.3%20332.2%20585.3%20351.8%20574.2L527.8%20474.5C547.9%20463.1%20560.2%20441.9%20560.2%20418.8L560.2%20301.3zM320.3%20291.4L170.2%20208L320.3%20124.6L470.4%20208L320.3%20291.4zM278.8%20341.6L257.5%20387.8L91.7%20299L117.1%20251.8L278.8%20341.6z'/%3e%3c/svg%3e" alt="">
+                    Inventory
+                </button>
+
+            </div>
+
+            <button type="button" class="shop-back">Back</button>
+
+            <div class="player-stats">
+                <span><span id="tasks-done-count">0</span> tasks done</span>
+                <span class="coin-count">
+                    <img class="coin-icon" src="/ponyplanner/assets/coin-CoKnXPqk.png" alt="Coins">
+                    <span id="coin-count">0</span>
+                </span>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
