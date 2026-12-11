@@ -16,4 +16,4 @@ Each daily task gives you a boosted amount of coins, compared to your usual ones
 
 Built with React + Vite and minor TypeScript usage. Everything is done locally using JavaScript. Ponies are drawn by @reticute and minor assets are taken from public sources. SVG icons taken from fontawesome.
 
-    git clone https://github.com/reticute/ponyplanner/tree/main
+    git clone https://github.com/reticute/ponyplanner.git
