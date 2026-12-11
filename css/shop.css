@@ -1,0 +1,183 @@
+/* перемикання між осн сторінкою і іншими */
+
+.shop-panel,
+.shop-back,
+.shop-pony {
+    display: none;
+}
+
+.container.shop-open .task-list,
+.container.shop-open .menu {
+    display: none;
+}
+
+.container.shop-open .shop-panel {
+    display: flex;
+}
+
+.container.shop-open .shop-back {
+    display: block;
+}
+
+.container.mode-shop #ponyImg {
+    display: none;
+}
+
+.container.mode-shop .shop-pony {
+    display: block;
+}
+
+/* панелі */
+
+.shop-panel {
+    flex-direction: column;
+    min-height: 0;
+    animation: shop-fade-in 0.15s ease-out;
+}
+
+.shop-tabs {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 46px;
+    padding-left: 10px;
+}
+
+.shop-tab {
+    width: 180px;
+    height: 36px;
+    margin-bottom: -2px; 
+    border: 2px solid black;
+    border-radius: 5px 5px 0 0;
+    background-color: #dddddd;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* активна вкладка */
+
+.shop-tab.active {
+    position: relative;
+    z-index: 1;
+    height: 46px;
+    border-bottom-color: white;
+    background-color: white;
+}
+
+.shop-tab:not(.active):hover {
+    background-color: #eeeeee;
+}
+
+.shop-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 20px;
+    border: 2px solid black;
+    border-radius: 0 5px 5px 5px;
+    background-color: white;
+}
+
+.shop-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 20px;
+}
+
+.shop-empty {
+    grid-column: 1 / -1;
+    color: #777;
+    text-align: center;
+}
+
+/* картка предмета  */
+
+.shop-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    text-align: center;
+}
+
+.shop-item-image {
+    width: 100%;
+    aspect-ratio: 1;
+    border: 2px solid black;
+    object-fit: contain;
+    background-color: white;
+}
+
+.shop-item-name {
+    font-size: 16px;
+}
+
+.shop-item-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.coin-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.shop-item-use {
+    padding: 4px 14px;
+    border: 2px solid black;
+    border-radius: 5px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.shop-item-use:hover {
+    background-color: #dddddd;
+}
+
+/*  права колонка  */
+
+.shop-pony {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.shop-back {
+    height: 50px;
+    border: 2px solid black;
+    border-radius: 5px;
+    background-color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.shop-back:hover {
+    background-color: #dddddd;
+}
+
+.player-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+}
+
+.coin-count {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+@keyframes shop-fade-in {
+    from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shop-panel { animation: none; }
+}

@@ -5,6 +5,7 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/tasks.css">
     <link rel="stylesheet" href="css/ponygift.css">
+    <link rel="stylesheet" href="css/shop.css">
     <link rel="shortcut icon" href="assets/icon.png" type="image/x-icon">
 </head>
 
@@ -29,6 +30,14 @@
 
         </div>
 
+        <!-- магазин / інвентар: заповнюється з js/shop.js -->
+        <div class="shop-panel">
+            <div class="shop-tabs" role="tablist"></div>
+            <div class="shop-body">
+                <div class="shop-items"></div>
+            </div>
+        </div>
+
         <div class="right-panel">
             <div class="daily-task">
                 <h2><!--- <img class="icon" src="assets/icons/heart-solid-full.svg"> --->Daily Task</h2>
@@ -50,6 +59,7 @@
 
             <div class="pony">
                 <img id="ponyImg" src="" alt="Pony Image">
+                <img class="shop-pony" src="assets/pony/shop pony.png" alt="Shop pony">
             </div>
 
             <div class="menu">
@@ -59,8 +69,15 @@
                 <!--- бажано пофіксити розташування іконок які я поки скрила --->
             </div>
 
-            <div class="player-stat">
-                <h2>Player Stat</h2>
+            <button type="button" class="shop-back">Back</button>
+
+            <!-- плейсхолдер: лічильники поки не рахуються -->
+            <div class="player-stats">
+                <span><span id="tasks-done-count">0</span> tasks done</span>
+                <span class="coin-count">
+                    <img class="coin-icon" src="assets/icons/coin.png" alt="Coins">
+                    <span id="coin-count">0</span>
+                </span>
             </div>
         </div>
 
