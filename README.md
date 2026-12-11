@@ -21,6 +21,8 @@ Built with React and Vite, has minor TypeScript usage. Everything is done locall
 # Credits
 
 Main contributors: @reticute, @Yoki-Yaki, @UserAlexClone.
+
 Ponies are drawn by @reticute and minor assets are taken from public sources under Creative Commons license. 
+
 SVG icons taken from fontawesome.
 
