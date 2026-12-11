@@ -1,10 +1,17 @@
+import { loadTaskState, saveTaskState, taskStorageKey } from "./task-rewards";
+
 const newTaskButton = document.getElementById("new-task");
 const taskForm = document.getElementById("task-form");
 const taskInput = document.getElementById("task-input");
+const rewardInput = document.getElementById("task-reward");
 const taskItems = document.getElementById("task-items");
+const coinIcon = new URL("../assets/icons/coin.png", import.meta.url).href;
 
-let tasks = [];
-let nextId = 1;
+let tasks = loadTasks();
+
+function loadTasks() {
+    return loadTaskState().personal.filter(task => !task.deleted);
+}
 
 
 newTaskButton.addEventListener("click", () => {
@@ -19,19 +26,23 @@ taskForm.addEventListener("submit", (event) => {
 
     const title = taskInput.value.trim();
 
-    if (title === "") {
+    if (title === "" || !rewardInput.validity.valid) {
         return;
     }
 
     const task = {
-        id: nextId++,
-        title: title,
+        id: crypto.randomUUID(),
+        title,
+        coins: rewardInput.valueAsNumber,
         completed: false
     };
 
-    tasks.push(task);
+    const state = loadTaskState();
+    state.personal.push(task);
+    saveTaskState(state);
+    tasks = loadTasks();
 
-    taskInput.value = "";
+    taskForm.reset();
     taskForm.hidden = true;
 
     renderTasks();
@@ -51,20 +62,25 @@ function renderTasks() {
             <span class="task-title"></span>
             <input type="checkbox" class="task-checkbox">
             <button class="delete-task">✕</button>
+            <span class="task-reward">
+                <img class="coin-icon" src="${coinIcon}" alt="Coins">
+                <span class="task-reward-amount"></span>
+            </span>
         `;
 
         element.querySelector(".task-title").textContent =
             task.title;
 
         const checkbox = element.querySelector(".task-checkbox");
+        element.querySelector(".task-reward-amount").textContent = String(task.coins);
         checkbox.checked = task.completed;
 
-        if (task.completed) {
+        if (checkbox.checked) {
             element.classList.add("completed");
         }
 
         checkbox.addEventListener("change", () => {
-            completeTask(task.id);
+            completeTask(task.id, checkbox.checked);
         });
 
         element.querySelector(".delete-task")
@@ -79,18 +95,27 @@ function renderTasks() {
 }
 
 function deleteTask(id) {
-    tasks = tasks.filter(task => task.id !== id);
+    const state = loadTaskState();
+    const task = state.personal.find(task => task.id === id);
+    if (!task) return;
+    if (task.completed) task.deleted = true;
+    else state.personal = state.personal.filter(task => task.id !== id);
+    saveTaskState(state);
+    tasks = loadTasks();
 
     renderTasks();
 }
 
-function completeTask(id) {
-    const task = tasks.find(task => task.id === id);
+function completeTask(id, completed) {
+    const state = loadTaskState();
+    const task = state.personal.find(task => task.id === id && !task.deleted);
 
     if (task) {
-        task.completed = !task.completed;
+        task.completed = completed;
+        saveTaskState(state);
     }
 
+    tasks = loadTasks();
     renderTasks();
 }
 
@@ -105,6 +130,7 @@ function setupDragAndDrop(element, id) {
 
         event.preventDefault();
 
+        const savedOrder = JSON.stringify(tasks);
         const pointerId = event.pointerId;
 
         const rect = element.getBoundingClientRect();
@@ -172,7 +198,7 @@ function setupDragAndDrop(element, id) {
 
             floating.remove();
 
-            if (commit) {
+            if (commit && JSON.stringify(loadTasks()) === savedOrder) {
                 const oldIndex = tasks.findIndex(
                     task => task.id === id
                 );
@@ -184,6 +210,9 @@ function setupDragAndDrop(element, id) {
                     const movedTask = tasks.splice(oldIndex, 1)[0];
 
                     tasks.splice(newIndex, 0, movedTask);
+                    const state = loadTaskState();
+                    state.personal = [...tasks, ...state.personal.filter(task => task.deleted)];
+                    saveTaskState(state);
                 }
             }
 
@@ -191,6 +220,7 @@ function setupDragAndDrop(element, id) {
                 taskItems.releasePointerCapture(pointerId);
             }
 
+            tasks = loadTasks();
             renderTasks();
         }
 
@@ -221,4 +251,11 @@ function setupDragAndDrop(element, id) {
 }
 
 
+window.addEventListener("storage", event => {
+    if (event.key === taskStorageKey || event.key === null) {
+        if (taskItems.querySelector(".task-floating")) return;
+        tasks = loadTasks();
+        renderTasks();
+    }
+});
 renderTasks();

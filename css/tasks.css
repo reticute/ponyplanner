@@ -12,8 +12,40 @@
 
 #task-form:not([hidden]) {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     margin: 10px 0;
+}
+
+.task-reward-input {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#task-reward {
+    width: 5em;
+    padding: 8px;
+}
+
+.task-reward {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.875em;
+}
+
+#daily-assignment:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#daily-title {
+    overflow-wrap: anywhere;
 }
 
 #task-input {

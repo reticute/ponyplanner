@@ -1,27 +1,21 @@
+import { dailyCoins, loadTaskState, saveTaskState, taskStorageKey } from './task-rewards';
+
 const titles = [
     'Пройти 5000 шагов.',
     'Прочитати 5 сторінок книги.',
     'Намалювати маленьку картинку вашого поні.',
 ];
 
-type Assignment = { day: string; title: string; completed: boolean };
-const storageKey = 'daily-task';
-
-function loadAssignment(day: string): Assignment {
-    let saved: Partial<Assignment> | null = null;
-    try {
-        saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null');
-    } catch {
-        // Replace an unreadable record with today's assignment.
-    }
-    if (saved?.day === day && typeof saved.title === 'string' &&
-        typeof saved.completed === 'boolean') {
-        return { day, title: saved.title, completed: saved.completed };
-    }
+function loadAssignment(day: string) {
+    const state = loadTaskState();
+    if (state.daily[day]) return state.daily[day];
+    const saved = state.latestDay ? state.daily[state.latestDay] : undefined;
     const choices = titles.filter(title => title !== saved?.title);
     const title = choices[Math.floor(Math.random() * choices.length)];
-    const assignment = { day, title, completed: false };
-    localStorage.setItem(storageKey, JSON.stringify(assignment));
+    const assignment = { day, title, completed: false, coins: dailyCoins };
+    state.daily[day] = assignment;
+    state.latestDay = day;
+    saveTaskState(state);
     return assignment;
 }
 
@@ -33,6 +27,7 @@ const label = document.querySelector<HTMLLabelElement>('#daily-assignment')!;
 const checkbox = document.querySelector<HTMLInputElement>('#daily-complete')!;
 const title = document.querySelector<HTMLElement>('#daily-title')!;
 const countdown = document.querySelector<HTMLElement>('#daily-countdown')!;
+const reward = document.querySelector<HTMLElement>('#daily-reward')!;
 let assignment = loadAssignment(localDay(new Date()));
 let timerId: number;
 
@@ -44,11 +39,14 @@ function render(): void {
     }
     const day = localDay(now);
     if (assignment.day !== day) assignment = loadAssignment(day);
-    label.hidden = assignment.completed;
-    checkbox.checked = assignment.completed;
-    countdown.hidden = !assignment.completed;
-    if (!assignment.completed) {
+    const completed = assignment.completed;
+    label.hidden = completed;
+    checkbox.checked = completed;
+    countdown.hidden = !completed;
+    if (!completed) {
         if (title.textContent !== assignment.title) title.textContent = assignment.title;
+        const amount = `+${assignment.coins}`;
+        if (reward.textContent !== amount) reward.textContent = amount;
         return;
     }
     const midnight = new Date(now);
@@ -61,16 +59,19 @@ function render(): void {
 
 checkbox.addEventListener('change', () => {
     const current = loadAssignment(localDay(new Date()));
-    if (checkbox.checked && current.day === assignment.day && current.title === assignment.title) {
+    if (checkbox.checked && !current.completed &&
+        current.day === assignment.day && current.title === assignment.title) {
+        const state = loadTaskState();
         current.completed = true;
-        localStorage.setItem(storageKey, JSON.stringify(current));
+        state.daily[current.day] = current;
+        saveTaskState(state);
     }
     assignment = current;
     render();
 });
 
 window.addEventListener('storage', event => {
-    if (event.key === storageKey || event.key === null) {
+    if (event.key === taskStorageKey || event.key === null) {
         assignment = loadAssignment(localDay(new Date()));
         render();
     }

@@ -23,6 +23,10 @@
                 <input id="task-input" type="text"
                     placeholder="Enter task name..." required>
 
+                <label class="task-reward-input">
+                    Coins
+                    <input id="task-reward" type="number" min="0" max="9999" step="1" value="0" required>
+                </label>
                 <button type="submit">Add</button>
             </form>
 
@@ -44,6 +48,10 @@
                 <label id="daily-assignment" hidden>
                     <input type="checkbox" id="daily-complete">
                     <span id="daily-title"></span>
+                    <span class="task-reward">
+                        <img class="coin-icon" src="assets/icons/coin.png" alt="Coins">
+                        <span id="daily-reward"></span>
+                    </span>
                 </label>
                 <div id="daily-countdown" role="timer" hidden></div>
             </div>
@@ -83,7 +91,6 @@
 
             <button type="button" class="shop-back">Back</button>
 
-            <!-- плейсхолдер: лічильники поки не рахуються -->
             <div class="player-stats">
                 <span><span id="tasks-done-count">0</span> tasks done</span>
                 <span class="coin-count">
