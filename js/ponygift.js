@@ -4,7 +4,6 @@ const PONIES = [
     'assets/pony/pony 1.png',
     'assets/pony/pony 2.png',
     'assets/pony/pony 3.png',
-    'assets/concepts/concept-pony.png',
 ];
 
 const STORAGE_KEY = 'user_given_pony';
